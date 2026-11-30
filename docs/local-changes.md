@@ -64,6 +64,10 @@ npm run build        # 生成 main.js、styles.css
    `git clone https://github.com/xxxlyfy/claudian.git D:\claudian`
 2. 记录上游地址：`git remote add upstream https://github.com/YishenTu/claudian.git`
 3. 取回上游最新：`git fetch upstream`
+   - 注意标签撞名：我们自己发布的标签（如 `2.3.50`）会挡住上游的同名标签，
+     `git fetch --tags` 不会覆盖本地已有的标签。所以**不要**用 `git rebase <上游版本号>`
+     来同步，改用 `upstream/main`，或 `git log upstream/main` 找到上游发布提交后直接
+     用它的哈希 rebase。
 4. 把三条改动重放到新版本之上：`git rebase upstream/main`
    - 冲突只会出现在这一步，按上面「精确位置」逐项对齐；
    - 若上游也改了同一处，先问用户保留哪边，不要擅自决定。
